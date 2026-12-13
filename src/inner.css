@@ -1,0 +1,41 @@
+/* Shared parts the inner pages (Projects, Blog, a project page) still use:
+   project cards, tech chips and the status filter, in the Cobalt system. */
+
+.status { display: inline-flex; gap: var(--space-2xs); padding: var(--space-2xs); background: var(--color-paper-3); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-input); }
+.status button {
+  min-height: 36px; padding: 0 var(--space-md); border-radius: 4px; color: var(--color-ink-2);
+  font: 500 var(--text-sm)/1 var(--font-display);
+  transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.status button:hover { color: var(--color-ink); }
+.status button.on { background: var(--color-key-face); color: var(--color-ink); box-shadow: var(--shadow-key); }
+.status button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; transition: none; }
+
+.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.work-card {
+  min-height: 260px; padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-xs);
+  color: var(--color-ink);
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.work-card:hover { border-color: var(--color-accent); background: var(--color-accent-wash); }
+.work-card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.work-glow, .work-arrow { display: none; }
+.work-org { color: var(--color-muted); font: 500 var(--text-sm)/1.2 var(--font-display); }
+.work-name { font: 600 var(--text-2xl)/1.05 var(--font-display); letter-spacing: var(--tracking-display); }
+.work-tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+.chip {
+  display: inline-flex; align-items: center; gap: var(--space-2xs);
+  padding: 5px var(--space-xs); border: var(--rule-hair) solid var(--color-rule); border-radius: 4px; background: var(--color-paper-2);
+  font: 400 var(--text-xs)/1 var(--font-outlier); color: var(--color-ink-2);
+}
+
+/* status as text with one icon, never a coloured dot */
+.pj-badge { align-self: flex-start; padding: 0; background: none; color: var(--color-ink-2); font: 500 var(--text-sm)/1 var(--font-display); letter-spacing: 0; }
+.pj-badge::before, .pj-badge.ongoing::before { content: none; }
+.pj-badge.ongoing { color: var(--color-accent); }
+
+.more-link { font: 500 var(--text-md)/1 var(--font-display); color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: .22em; }
+.more-link:hover { text-decoration-color: var(--color-accent); }
+
+@media (max-width: 60rem) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .work-grid { grid-template-columns: minmax(0, 1fr); } }

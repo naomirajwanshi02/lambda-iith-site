@@ -1,0 +1,22 @@
+/* Bug Squash: a ruled strip in the footer, the game drawn in square dots */
+.bsq { display: grid; gap: var(--space-xs); }
+.bsq-bar { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); }
+.bsq-bar strong { font: 600 var(--text-lg)/1 var(--font-display); }
+.bsq-score { font-size: var(--text-sm); color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.bsq-score span { color: var(--color-muted); margin-left: var(--space-sm); }
+.bsq-stage { position: relative; border-block: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-sm); overflow: hidden; }
+.bsq-stage canvas { display: block; cursor: crosshair; touch-action: manipulation; }
+.bsq-stage canvas:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.bsq-hint { margin: 0; font-size: var(--text-sm); color: var(--color-muted); }
+/* the game's buttons are smooth, with solid outlines: play in the middle, pause and X in the corner */
+.bsq-play, .bsq-key {
+  position: absolute; display: grid; place-items: center; cursor: pointer;
+  background: var(--color-paper-2); color: var(--color-accent);
+  border: var(--rule-hair) solid var(--color-accent); border-radius: var(--radius-input);
+  transition: background var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.bsq-play { left: 50%; top: 50%; transform: translate(-50%, -50%); grid-auto-flow: column; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-lg); font: 600 var(--text-md)/1 var(--font-display); }
+.bsq-ctrls { position: absolute; right: 0; top: var(--space-xs); display: flex; gap: var(--space-xs); }
+.bsq-key { position: static; width: 32px; height: 32px; padding: 0; }
+.bsq-play:hover, .bsq-key:hover { background: var(--color-accent); color: var(--color-accent-ink); }
+.bsq-play:focus-visible, .bsq-key:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }

@@ -1,0 +1,169 @@
+/* Hallmark · shape: Field ledger (kept order: hero, what we do, work, contributions, impact) · genre: modern-minimal · theme: Cobalt (deal 3/3, seed university-software-club-projects-17f3·aaa87ee2·2026-12-11·r0) · redesign: full
+ * hero: Field on graphite (head on columns 1 to 6, a dithered λ behind columns 6 to 12) · nav: edge-aligned wordmark, five links, two keys · footer: ruled bar, wordmark over links · imagery: the λ logo, rendered as dither, dithered (the field and the heatmap otherwise drawn from the club's own mark and data) · signature: a dithered λ and an ASCII field behind every page; the λ's parts sway, open under the pointer, plant copies on click and shed petals on scroll; the heatmap stitched to match
+ * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H2 E2 S2 R1 V2 · weakest: R, the old page had no action, so the hero gains two keys to routes that already exist */
+/* Hallmark · waive 44c · the dither garden fills the whole first screen behind the copy · the hero's visual is the field, not the copy block */
+/* Hallmark · waive 24b · every 24b finding is on the About, Blog, Projects and Team routes, none on the home hero, work, contributions or impact sections · those routes keep their Figma layout spacing and were restyled, not recomposed */
+/* Hallmark · dismissed 25 · the pillar text sits in a four-column ledger, each a one-line caption under its head · a caption measure, not prose */
+/* Hallmark · dismissed F4 · the pressed key in the trays and the status filter is one control recipe, not a second primary button */
+/* Hallmark · brand kept: the λ mark and its purple are the club's own artwork; everything else is Cobalt */
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./inner.css");
+
+/* ------------------------------------------------------------
+   Purple, by request: Cobalt's blue signal, glyph tints and graphite
+   are turned to violet. Light mode.
+   ------------------------------------------------------------ */
+:root {
+  --color-paper: oklch(98.6% 0.006 300); --color-paper-2: oklch(96.4% 0.01 300); --color-paper-3: oklch(93.2% 0.014 300);
+  --color-ink: oklch(21% 0.03 295); --color-ink-2: oklch(36% 0.025 295); --color-muted: oklch(50% 0.02 295);
+  --color-rule: oklch(90% 0.012 300); --color-rule-2: oklch(83% 0.016 300);
+  --color-graphite: oklch(16% 0.025 295); --color-graphite-2: oklch(22% 0.03 295); --color-graphite-ink: oklch(94% 0.012 300); --color-graphite-muted: oklch(72% 0.03 300);
+  --color-graphite-glyph-1: oklch(30% 0.04 295); --color-graphite-glyph-2: oklch(40% 0.07 295); --color-graphite-glyph-3: oklch(52% 0.12 298);
+  --color-accent: oklch(50% 0.2 300); --color-accent-2: oklch(78% 0.11 305); --color-accent-wash: oklch(95.5% 0.025 300); --color-accent-ink: oklch(98.6% 0.006 300); --color-focus: oklch(50% 0.2 300);
+  --color-accent-deep: oklch(40% 0.19 300); --color-accent-edge: oklch(37% 0.16 300);
+  --color-glyph-1: oklch(90% 0.03 302); --color-glyph-2: oklch(81% 0.06 302); --color-glyph-3: oklch(70% 0.11 302); --color-glyph-4: oklch(59% 0.16 301);
+  --color-key-edge: oklch(80% 0.02 300);
+  --shadow-key-accent: 0 3px 0 0 var(--color-accent-edge), 0 6px 8px -4px oklch(30% 0.14 300 / 0.45), inset 0 1px 0 oklch(100% 0 0 / 0.22);
+
+  /* the hero's dither: ground, then four violet threads and four orchid ones.
+     Light mode inverts it: white ground, the λ in deepening purple */
+  --dither-0: oklch(99.2% 0.004 300);
+  --dither-1: oklch(62% 0.19 300); --dither-2: oklch(49% 0.23 298); --dither-3: oklch(38% 0.21 296); --dither-4: oklch(26% 0.15 294);
+  --dither-alt-1: oklch(62% 0.2 322); --dither-alt-2: oklch(49% 0.22 322); --dither-alt-3: oklch(38% 0.19 320); --dither-alt-4: oklch(27% 0.14 318);
+  /* the hero copy and its second key sit on that white */
+  --hero-ink: var(--color-ink); --hero-muted: var(--color-ink-2);
+  --hero-key: var(--color-paper); --hero-key-line: var(--color-rule-2); --hero-key-edge: var(--color-key-edge); --hero-focus: var(--color-focus);
+}
+[data-theme='dark'] {
+  --dither-0: oklch(13% 0.02 295);
+  --dither-1: oklch(30% 0.09 292); --dither-2: oklch(45% 0.15 295); --dither-3: oklch(66% 0.15 300); --dither-4: oklch(90% 0.06 305);
+  --dither-alt-1: oklch(31% 0.1 318); --dither-alt-2: oklch(47% 0.16 320); --dither-alt-3: oklch(68% 0.14 322); --dither-alt-4: oklch(91% 0.05 325);
+  --hero-ink: var(--color-graphite-ink); --hero-muted: var(--color-graphite-muted);
+  --hero-key: var(--color-graphite-2); --hero-key-line: var(--color-graphite-glyph-2); --hero-key-edge: var(--color-graphite-edge); --hero-focus: var(--color-accent-2);
+}
+
+/* ------------------------------------------------------------
+   Dark: the graphite material carries the whole page
+   ------------------------------------------------------------ */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-paper: oklch(19% 0.022 298); --color-paper-2: oklch(22.5% 0.025 298); --color-paper-3: oklch(26.5% 0.026 298);
+  --color-ink: oklch(94% 0.01 298); --color-ink-2: oklch(84% 0.016 298); --color-muted: oklch(72% 0.022 298);
+  --color-rule: oklch(30% 0.024 298); --color-rule-2: oklch(38% 0.026 298);
+  --color-accent: oklch(68% 0.16 298); --color-accent-wash: oklch(28% 0.06 298); --color-accent-ink: oklch(17% 0.03 298); --color-focus: oklch(74% 0.14 298);
+  --color-accent-deep: oklch(78% 0.13 298); --color-accent-edge: oklch(52% 0.17 298);
+  --color-glyph-1: oklch(30% 0.03 298); --color-glyph-2: oklch(38% 0.05 298); --color-glyph-3: oklch(50% 0.1 298); --color-glyph-4: oklch(62% 0.14 298);
+  --color-key-face: oklch(26.5% 0.026 298); --color-key-edge: oklch(14% 0.02 298);
+  --shadow-key: 0 3px 0 0 var(--color-key-edge), 0 6px 8px -4px oklch(0% 0 0 / 0.5), inset 0 1px 0 oklch(100% 0 0 / 0.06);
+  --shadow-card: 0 1px 2px oklch(0% 0 0 / 0.3);
+}
+[data-theme='light'] { color-scheme: light; }
+
+/* graphite extras: the key edge on graphite, the cobalt that reads on it, a sheen */
+:root { --color-graphite-edge: oklch(12% 0.02 298); --color-accent-graphite: oklch(52% 0.2 298); --color-accent-graphite-ink: oklch(98.6% 0.006 300); --color-sheen: oklch(100% 0 0 / 0.06); }
+
+/* stitch texture (heatmap): the thread's highlight, its shade, the gap */
+:root { --color-stitch-light: oklch(100% 0 0 / .35); --color-stitch-shade: oklch(21% 0.028 298 / .16); --color-stitch-gap: oklch(21% 0.028 298 / .06); }
+[data-theme='dark'] { --color-stitch-light: oklch(100% 0 0 / .1); --color-stitch-shade: oklch(0% 0 0 / .35); --color-stitch-gap: oklch(0% 0 0 / .3); }
+
+/* the club's own mark keeps its purple in both modes */
+:root { --logo-a: oklch(55% 0.1 318); --logo-b: oklch(38% 0.09 318); }
+[data-theme='dark'] { --logo-a: oklch(70% 0.1 318); --logo-b: oklch(55% 0.11 318); }
+
+/* ------------------------------------------------------------
+   Bridge: the inner pages (About, Blog, Projects, Team) were written
+   against the old names. They now read Cobalt's tokens.
+   ------------------------------------------------------------ */
+:root, [data-theme] {
+  --font: var(--font-body);
+  --violet-400: var(--color-accent); --violet-500: var(--color-accent); --violet-600: var(--color-accent-deep);
+  --grad-brand: var(--color-accent); --grad-pill: var(--color-accent);
+  --cat-code: var(--color-accent); --cat-design: var(--color-glyph-4); --cat-community: var(--color-glyph-3); --cat-milestone: var(--color-accent-deep);
+  --ok: var(--color-accent);
+  --radius-card: 6px; --radius-panel: 6px;
+  --bg: var(--color-paper); --bg-grad: var(--color-paper);
+  --text: var(--color-ink); --text-2: var(--color-ink-2); --muted: var(--color-muted);
+  --chip-text: var(--color-ink-2); --accent-text: var(--color-accent); --eyebrow: var(--color-muted);
+  --surface: var(--color-paper); --surface-flat: var(--color-paper-2); --surface-strong: var(--color-paper);
+  --edge: var(--color-rule); --line: var(--color-rule); --shadow: var(--shadow-card);
+  --tile: var(--color-paper-2); --tile-border: var(--color-rule); --tile-icon: var(--color-accent);
+  --nav-active: var(--color-accent-wash);
+  --chart-line: var(--color-accent); --chart-grid: var(--color-rule);
+}
+
+html { background: var(--color-paper); overflow-x: clip; }
+body { overflow-x: clip; }
+
+/* the ASCII field (AsciiSky.jsx) sits behind every page and never takes a click */
+.ascii-field { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+#main, .footer-wrap { position: relative; z-index: 1; }
+html.lenis, html.lenis body { height: auto; }
+body { transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+#main { min-height: 60vh; }
+a { text-decoration: none; }
+button { color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+.icon { display: inline-grid; place-items: center; line-height: 0; }
+.icon svg { width: 100%; height: 100%; }
+.mono { font-family: var(--font-outlier); }
+
+/* section rhythm and heads: left-aligned, one weight, one colour */
+.section { padding-top: var(--section-gap); }
+.h2 { font-size: var(--text-section); margin: 0; text-align: left; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); align-items: end; padding-bottom: var(--space-xl); }
+.sec-head p { color: var(--color-ink-2); max-width: 46ch; justify-self: end; }
+@media (max-width: 60rem) { .sec-head { grid-template-columns: minmax(0, 1fr); } .sec-head p { justify-self: start; } }
+
+/* shared surface: a slightly rounded square on a hairline, every corner alike */
+.card {
+  position: relative; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card);
+  background: var(--color-paper); color: var(--color-ink); box-shadow: var(--shadow-card);
+}
+.tile { width: 44px; height: 44px; display: grid; place-items: center; color: var(--color-accent); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-input); background: var(--color-paper-2); }
+
+/* keycaps */
+.key {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-height: 48px; padding: 0 var(--space-lg);
+  border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-input);
+  background: var(--color-key-face); color: var(--color-ink);
+  font: 500 var(--text-md)/1 var(--font-display); box-shadow: var(--shadow-key);
+  transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.key:hover { transform: translateY(-1px); }
+.key:active, .key[aria-pressed='true'], .key[aria-selected='true'] { transform: translateY(3px); box-shadow: var(--shadow-key-press); }
+.key:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.key:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.key--primary { background: var(--color-accent); border-color: var(--color-accent-edge); color: var(--color-accent-ink); box-shadow: var(--shadow-key-accent); }
+.key--sm { min-height: 36px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+
+/* options: keys on a sunken tray, the chosen one pressed */
+.tray { display: inline-flex; gap: var(--space-2xs); padding: var(--space-2xs); background: var(--color-paper-3); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-input); }
+.tray button {
+  min-height: 36px; padding: 0 var(--space-md); border-radius: 4px; color: var(--color-ink-2);
+  font: 500 var(--text-sm)/1 var(--font-display);
+  transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.tray button:hover { color: var(--color-ink); }
+.tray button[aria-selected='true'] { background: var(--color-key-face); color: var(--color-ink); box-shadow: var(--shadow-key); }
+.tray button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; transition: none; }
+
+/* text link: cobalt underline on hover */
+.link { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: .22em; transition: text-decoration-color var(--dur-micro) var(--ease-out); }
+.link:hover { text-decoration-color: var(--color-accent); }
+.link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* scroll progress: one hairline of cobalt */
+.scroll-progress { position: fixed; left: 0; top: 0; z-index: 100; width: 100%; height: 2px; background: var(--color-accent); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* theme switch: circular reveal (View Transitions API) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 2; }
+
+.skip { position: absolute; left: var(--space-md); top: -60px; background: var(--color-accent); color: var(--color-accent-ink); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-input); z-index: 100; }
+.skip:focus { top: var(--space-xs); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

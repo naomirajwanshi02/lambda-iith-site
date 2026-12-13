@@ -1,0 +1,32 @@
+.page-hero {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding-top: 243px; /* 93px header + 150px from Figma */
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.ph-title {
+  margin: 0;
+  font-size: clamp(56px, 6vw, 84px);
+  font-weight: 600;
+  line-height: .95;
+  letter-spacing: -0.065em;
+  display: flex; flex-wrap: wrap; justify-content: center;
+}
+.ph-word { display: inline-flex; }
+.ph-space { width: .25em; }
+.ph-sub { margin: 28px 0 0; color: var(--muted); font-size: 17px; line-height: 1.65; max-width: 1120px; }
+.ph-extra { margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); }
+.ph-above { margin-bottom: var(--space-lg); }
+
+/* shared filter chip (Blog tags, Projects tech) */
+.fchip {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 14px; border-radius: 12px;
+  background: var(--surface-strong); border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  font-size: 12px; font-weight: 600; color: var(--chip-text);
+  transition: transform .35s var(--ease-out), color .3s, background .3s, border-color .3s;
+}
+.fchip:hover { transform: translateY(-2px); color: var(--accent-text); }
+.fchip.on { background: var(--grad-pill); color: var(--color-accent-ink); border-color: transparent; box-shadow: 0 8px 18px color-mix(in oklab, var(--color-accent) 25%, transparent); }
+.fchip .x { font-size: 14px; line-height: 1; opacity: .9; }
