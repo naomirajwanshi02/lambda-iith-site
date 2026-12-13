@@ -4,8 +4,7 @@ import { useGSAP } from '@gsap/react'
 import { contributions as C } from '../content.js'
 import './Contributions.css'
 
-// contributions in a day -> colour level; the legend shows these same ranges
-const LEVELS = ['0', '1', '2–3', '4–5', '6+']
+// contributions in a day -> colour level (0 to 4)
 const levelOf = (n) => (n === 0 ? 0 : n <= 1 ? 1 : n <= 3 ? 2 : n <= 5 ? 3 : 4)
 // same "random" numbers every load, so the placeholder grid doesn't jump around
 function seeded(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647 }
@@ -19,39 +18,33 @@ function buildGrid() {
   end.setDate(end.getDate() + ((7 - end.getDay()) % 7)) // run to Sunday
   const start = new Date(end)
   start.setDate(end.getDate() - (C.weeks * 7 - 1)) // a Monday
-  const events = Object.fromEntries(C.events.map((e) => [e.date, e]))
-  const marks = {}
   let total = 0
   const rows = DAYS.map(() => []) // rows[day][week]
   for (let w = 0; w < C.weeks; w++) {
     for (let d = 0; d < 7; d++) {
       const date = new Date(start); date.setDate(start.getDate() + w * 7 + d)
-      const ev = events[key(date)]
       let n
       if (C.daily) n = C.daily[key(date)] || 0
       else {
-        // placeholder: quieter weekends, a slow seasonal swell, a lift on event days
+        // placeholder: quieter weekends and a slow seasonal swell
         const swell = 0.5 + 0.5 * Math.sin((w / C.weeks) * Math.PI * 2)
         n = Math.floor(rand() ** 1.4 * (d >= 5 ? 3 : 6 + swell * 3))
-        if (ev) n += 4
       }
-      if (ev) (marks[w] ||= []).push(ev)
       total += n
-      rows[d].push({ n, level: levelOf(n), date, ev, w, d })
+      rows[d].push({ n, level: levelOf(n), date, w, d })
     }
   }
-  return { rows, marks, total, start, end }
+  return { rows, total, start, end }
 }
 
 // A year of days packed edge to edge: weekday rows, week columns, deeper purple
-// for busier days. Milestones are ticks above their week. Hover or tap a square
-// for its count; click one and a wave runs out from it through the squares.
+// for busier days. Hover or tap a square for its count; click one and a ring of squares breaks into dots and rebuilds.
 export default function Contributions() {
   const root = useRef(null)
   const block = useRef(null)
   const [tip, setTip] = useState(null)
   const [focusLevel, setFocusLevel] = useState(null)
-  const { rows, marks, total, start, end } = useMemo(buildGrid, [])
+  const { rows, total, start, end } = useMemo(buildGrid, [])
   const range = `${fmt(start, { month: 'short', day: 'numeric', year: 'numeric' })} to ${fmt(end, { month: 'short', day: 'numeric', year: 'numeric' })}`
   const weekStart = (w) => rows[0][w].date
 
@@ -80,8 +73,11 @@ export default function Contributions() {
     showTip(el)
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const cw = Number(el.dataset.w), cd = Number(el.dataset.d)
+    // a ring of squares breaks into dots, like the dot field behind the page, then rebuilds
     block.current.querySelectorAll('.hx-cell').forEach((c) => {
-      c.style.setProperty('--d', `${Math.hypot(Number(c.dataset.w) - cw, Number(c.dataset.d) - cd) * 22}ms`)
+      const dist = Math.hypot(Number(c.dataset.w) - cw, Number(c.dataset.d) - cd)
+      if (dist > 9) return
+      c.style.setProperty('--d', `${Math.round(dist) * 45}ms`)
       c.classList.remove('rip'); void c.offsetWidth; c.classList.add('rip')
     })
   }
@@ -102,13 +98,6 @@ export default function Contributions() {
 
         <div className="hm-scroll">
           <div className="hx" ref={block} style={{ '--weeks': C.weeks }} onPointerMove={onMove} onPointerLeave={(e) => e.pointerType === 'mouse' && setTip(null)} onClick={onClick} aria-hidden>
-            <div className="hx-row hx-marks">
-              <span className="hx-label" />
-              <div className="hx-cells">
-                {Array.from({ length: C.weeks }, (_, w) => <span key={w} className={marks[w] ? 'on' : ''} />)}
-              </div>
-            </div>
-
             {rows.map((row, d) => (
               <div className="hx-row" key={d}>
                 <span className="hx-label">{d % 2 === 0 ? DAYS[d] : ''}</span>
@@ -135,7 +124,7 @@ export default function Contributions() {
             {tip && (
               <div className={`tip ${tip.below ? 'below' : ''} ${tip.edge}`} style={{ left: tip.x, top: tip.y }}>
                 <strong>{tip.n} {tip.n === 1 ? 'contribution' : 'contributions'}</strong>
-                <span>{fmt(tip.date, { weekday: 'short', month: 'short', day: 'numeric' })}{tip.ev ? `, ${tip.ev.label}` : ''}</span>
+                <span>{fmt(tip.date, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
               </div>
             )}
           </div>
@@ -144,18 +133,18 @@ export default function Contributions() {
         {/* the same story for screen readers */}
         <ul className="visually-hidden">
           <li>{total} contributions from {range}.</li>
-          {C.events.map((e) => <li key={e.date}>{e.label}, {fmt(new Date(`${e.date}T00:00`), { month: 'long', day: 'numeric', year: 'numeric' })}</li>)}
         </ul>
 
         <div className="hm-legend" onPointerLeave={() => setFocusLevel(null)}>
-          <span className="hm-note"><span className="hx-tick" aria-hidden /> Ticks mark milestone weeks. Tap a square for its day.</span>
-          <span>Contributions a day</span>
-          {LEVELS.map((label, l) => (
-            <button key={l} className="hx-key" aria-label={`Highlight days with ${label} contributions`}
+          <span className="hm-note">Tap a square for its day.</span>
+          <span>Less</span>
+          {[0, 1, 2, 3, 4].map((l) => (
+            <button key={l} className="hx-key" aria-label={`Highlight level ${l + 1} of 5`}
               onPointerEnter={() => setFocusLevel(l)} onFocus={() => setFocusLevel(l)} onBlur={() => setFocusLevel(null)}>
-              <span className={`hx-cell hx-swatch l${l}`} aria-hidden />{label}
+              <span className={`hx-cell hx-swatch l${l}`} aria-hidden />
             </button>
           ))}
+          <span>More</span>
         </div>
       </div>
     </section>

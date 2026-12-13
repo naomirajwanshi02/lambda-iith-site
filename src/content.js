@@ -58,13 +58,12 @@ export const blogs = {
 export const tagLabels = { react: 'React', typescript: 'TypeScript' }
 
 // Contributions heatmap: 7 rows (Mon..Sun), one column per week, ending at `end`.
-// The daily counts are PLACEHOLDERS made up in Contributions.jsx; days in `events`
-// get a lift and their week a tick. For real data, give `daily: { 'YYYY-MM-DD': count }`.
+// The daily counts are PLACEHOLDERS made up in Contributions.jsx. For real data, give `daily: { 'YYYY-MM-DD': count }`.
 export const contributions = {
   weeks: 52,
   range: 'Jun 2024 — Jun 2025',
   title: 'A year of ideas in motion',
-  blurb: 'Each square is one day of contributions to club projects. Ticks mark launches, gatherings and milestones.',
+  blurb: 'Each square is one day of contributions to club projects.',
   start: '2024-06-01',
   end: '2025-06-30',
   events: [
