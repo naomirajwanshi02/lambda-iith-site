@@ -18,7 +18,7 @@ npm run dev
 
 - **Hero:** a dithered λ drawn as square purple dots on a canvas (`src/components/DitherField.jsx`). It sways, opens under the pointer and reacts to scroll. Reduced motion shows one still frame.
 - **Background:** a fixed field of square dots behind every page (`src/components/AsciiSky.jsx`). A glow follows the mouse; ripples come only from pressing buttons.
-- **Contributions:** a year of days packed edge to edge (weekday rows, week columns) in the site's purples, Less → More (`src/sections/Contributions.jsx`). Hover or tap a square for its day; a click makes the squares round it break into dots and rebuild, like the background field. **The daily numbers are placeholders**: put real counts in `contributions.daily` in `src/content.js`.
+- **Contributions:** a year of days packed edge to edge (weekday rows, week columns) in the site's purples, Less → More (`src/sections/Contributions.jsx`). Hover or tap a square for its day; a click sends a wave across every square, each breaking into a dot and rebuilding, like the background field. The day box sits on the page and is kept inside the window. **The daily numbers are placeholders**: put real counts in `contributions.daily` in `src/content.js`.
 - **Footer game:** Bug Squash, 30-second rounds, with dotted ▶ PLAY, pause and ✕ buttons (`src/components/BugSquash.jsx`).
 - **Favicon:** the λ on its own (`index.html`).
 

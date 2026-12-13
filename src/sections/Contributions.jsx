@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { contributions as C } from '../content.js'
@@ -37,8 +38,33 @@ function buildGrid() {
   return { rows, total, start, end }
 }
 
+// The day box lives on the page itself (not inside the graph's scroller, which would
+// crop it) and is placed from the square's spot on screen: above it when there's
+// room under the header, otherwise below, and always kept inside the window.
+function DayBox({ tip }) {
+  const ref = useRef(null)
+  const [pos, setPos] = useState(null)
+  useLayoutEffect(() => {
+    const { offsetWidth: w, offsetHeight: h } = ref.current, r = tip.rect, gap = 8, m = 8
+    const header = document.querySelector('.header-wrap')?.getBoundingClientRect().bottom ?? 0
+    let top = r.top - h - gap
+    if (top < header + m) top = r.bottom + gap
+    if (top + h > innerHeight - m) top = Math.max(header + m, r.top - h - gap)
+    const left = Math.min(Math.max(m, r.left + r.width / 2 - w / 2), innerWidth - w - m)
+    setPos({ left, top })
+  }, [tip])
+  return createPortal(
+    <div ref={ref} className="tip" role="status" style={pos ? pos : { visibility: 'hidden' }}>
+      <strong>{tip.n} {tip.n === 1 ? 'contribution' : 'contributions'}</strong>
+      <span>{fmt(tip.date, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
+    </div>,
+    document.body,
+  )
+}
+
 // A year of days packed edge to edge: weekday rows, week columns, deeper purple
-// for busier days. Hover or tap a square for its count; click one and a ring of squares breaks into dots and rebuilds.
+// for busier days. Hover or tap a square for its count; click one and a wave runs out across every square,
+// each breaking into a dot and rebuilding, like the dot field behind the page.
 export default function Contributions() {
   const root = useRef(null)
   const block = useRef(null)
@@ -60,12 +86,8 @@ export default function Contributions() {
 
   const cellAt = (e) => e.target.closest?.('.hx .hx-cell')
   const showTip = (el) => {
-    const b = block.current.getBoundingClientRect(), r = el.getBoundingClientRect()
     const c = rows[Number(el.dataset.d)][Number(el.dataset.w)]
-    const x = r.left - b.left + r.width / 2
-    // top rows open the box below the square, so it never runs out of the card;
-    // squares near either end pin it to that side
-    setTip({ ...c, x, y: c.d < 3 ? r.bottom - b.top : r.top - b.top, below: c.d < 3, edge: x < 140 ? 'start' : x > b.width - 140 ? 'end' : '' })
+    setTip({ ...c, el, rect: el.getBoundingClientRect() })
   }
   const onClick = (e) => {
     const el = cellAt(e)
@@ -73,14 +95,20 @@ export default function Contributions() {
     showTip(el)
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const cw = Number(el.dataset.w), cd = Number(el.dataset.d)
-    // a ring of squares breaks into dots, like the dot field behind the page, then rebuilds
+    // the wave crosses every square, one step of distance at a time
     block.current.querySelectorAll('.hx-cell').forEach((c) => {
       const dist = Math.hypot(Number(c.dataset.w) - cw, Number(c.dataset.d) - cd)
-      if (dist > 9) return
-      c.style.setProperty('--d', `${Math.round(dist) * 45}ms`)
+      c.style.setProperty('--d', `${Math.round(dist) * 28}ms`)
       c.classList.remove('rip'); void c.offsetWidth; c.classList.add('rip')
     })
   }
+  // keep the box on its square while the page or the graph scrolls
+  useEffect(() => {
+    if (!tip) return
+    const follow = () => setTip((t) => t && { ...t, rect: t.el.getBoundingClientRect() })
+    addEventListener('scroll', follow, { passive: true, capture: true }); addEventListener('resize', follow)
+    return () => { removeEventListener('scroll', follow, { capture: true }); removeEventListener('resize', follow) }
+  }, [tip?.el])
   const onMove = (e) => { if (e.pointerType !== 'mouse') return; const el = cellAt(e); el ? showTip(el) : setTip(null) }
 
   return (
@@ -121,12 +149,7 @@ export default function Contributions() {
               </div>
             </div>
 
-            {tip && (
-              <div className={`tip ${tip.below ? 'below' : ''} ${tip.edge}`} style={{ left: tip.x, top: tip.y }}>
-                <strong>{tip.n} {tip.n === 1 ? 'contribution' : 'contributions'}</strong>
-                <span>{fmt(tip.date, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
-              </div>
-            )}
+            {tip && <DayBox tip={tip} />}
           </div>
         </div>
 
@@ -137,14 +160,16 @@ export default function Contributions() {
 
         <div className="hm-legend" onPointerLeave={() => setFocusLevel(null)}>
           <span className="hm-note">Tap a square for its day.</span>
-          <span>Less</span>
+          <span className="hm-scale">
+            <span>Less</span>
           {[0, 1, 2, 3, 4].map((l) => (
             <button key={l} className="hx-key" aria-label={`Highlight level ${l + 1} of 5`}
               onPointerEnter={() => setFocusLevel(l)} onFocus={() => setFocusLevel(l)} onBlur={() => setFocusLevel(null)}>
               <span className={`hx-cell hx-swatch l${l}`} aria-hidden />
             </button>
           ))}
-          <span>More</span>
+            <span>More</span>
+          </span>
         </div>
       </div>
     </section>
