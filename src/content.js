@@ -57,20 +57,14 @@ export const blogs = {
 
 export const tagLabels = { react: 'React', typescript: 'TypeScript' }
 
-// Contributions block: one row per kind of work, one column per week, ending at `end`.
-// Rows are grouped in three purple bands; `hue` is the band's oklch hue, `rate` how
-// busy it runs. Weekly counts are placeholders made up in Contributions.jsx; a week with
-// an event of the band's `type` (or a milestone) gets a lift and a tick above it.
+// Contributions heatmap: 7 rows (Mon..Sun), one column per week, ending at `end`.
+// The daily counts are PLACEHOLDERS made up in Contributions.jsx; days in `events`
+// get a lift and their week a tick. For real data, give `daily: { 'YYYY-MM-DD': count }`.
 export const contributions = {
   weeks: 52,
-  bands: [
-    { name: 'Build', type: 'code', hue: 285, rate: 1.1, rows: ['Code', 'Reviews', 'Fixes', 'Releases'] },
-    { name: 'Make', type: 'design', hue: 305, rate: 0.9, rows: ['Design', 'Docs', 'Research'] },
-    { name: 'Share', type: 'community', hue: 325, rate: 0.8, rows: ['Events', 'Talks', 'Mentoring', 'Workshops', 'Outreach'] },
-  ],
   range: 'Jun 2024 — Jun 2025',
   title: 'A year of ideas in motion',
-  blurb: 'A year of the club’s work, week by week: what we built, made and shared. Ticks mark launches, gatherings and milestones.',
+  blurb: 'Each square is one day of contributions to club projects. Ticks mark launches, gatherings and milestones.',
   start: '2024-06-01',
   end: '2025-06-30',
   events: [
