@@ -21,7 +21,7 @@ export const pillars = [
 
 // ---------- Projects (Projects page, Home "Our Work", project detail pages) ----------
 // status: 'ongoing' | 'complete'. `tech` drives the filter chips on the Projects page.
-// Descriptions, dates, links and the extra tech values are placeholders — replace with real ones.
+// Descriptions, dates, links and the extra tech values are placeholders: replace them with real ones.
 const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
 
 export const projectsList = [
@@ -33,7 +33,7 @@ export const projectsList = [
   { slug: 'year-book', org: 'IIT Hyderabad', name: 'Year Book', status: 'complete', tech: ['React', 'JavaScript', 'Tailwind'], date: '2021-04-14', read: '2 Min Read', summary: 'Description of project', body: LOREM, demo: '#', repo: '#' },
 ]
 export const projectTech = ['Astro', 'JavaScript', 'TypeScript', 'Tailwind', 'SolidJS', 'React', 'StyleX', 'Svelte', 'Sveltekit', 'Vue']
-export const projectsIntro = 'Cool stuff we’ve built—innovative, bold, and thoughtfully made.'
+export const projectsIntro = 'Cool stuff we’ve built: innovative, bold, and thoughtfully made.'
 
 // Home "Our Work" uses the same list, split by status
 export const projects = {
@@ -61,7 +61,7 @@ export const tagLabels = { react: 'React', typescript: 'TypeScript' }
 // The daily counts are PLACEHOLDERS made up in Contributions.jsx. For real data, give `daily: { 'YYYY-MM-DD': count }`.
 export const contributions = {
   weeks: 52,
-  range: 'Jun 2024 — Jun 2025',
+  range: 'Jun 2024 to Jun 2025',
   title: 'A year of ideas in motion',
   blurb: 'Each square is one day of contributions to club projects.',
   start: '2024-06-01',
