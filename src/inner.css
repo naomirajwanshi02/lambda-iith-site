@@ -17,7 +17,6 @@
   color: var(--color-ink);
   transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
 }
-.work-card:hover { border-color: var(--color-accent); background: var(--color-accent-wash); }
 .work-card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
 .work-glow, .work-arrow { display: none; }
 .work-org { color: var(--color-muted); font: 500 var(--text-sm)/1.2 var(--font-display); }
@@ -35,7 +34,6 @@
 .pj-badge.ongoing { color: var(--color-accent); }
 
 .more-link { font: 500 var(--text-md)/1 var(--font-display); color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: .22em; }
-.more-link:hover { text-decoration-color: var(--color-accent); }
 
 @media (max-width: 60rem) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .work-grid { grid-template-columns: minmax(0, 1fr); } }

@@ -96,8 +96,8 @@
 html { background: var(--color-paper); overflow-x: clip; }
 body { overflow-x: clip; }
 
-/* the ASCII field (AsciiSky.jsx) sits behind every page and never takes a click */
-.ascii-field { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+/* the dot field (AsciiSky.jsx) sits behind the top section only, scrolls away with it, and never takes a click */
+.ascii-field { position: absolute; top: 0; left: 0; z-index: 0; width: 100%; height: 0; pointer-events: none; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
 #main, .footer-wrap { position: relative; z-index: 1; }
 html.lenis, html.lenis body { height: auto; }
 body { transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
@@ -155,7 +155,6 @@ button { color: inherit; background: none; border: 0; cursor: pointer; padding: 
 .link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* scroll progress: one hairline of cobalt */
-.scroll-progress { position: fixed; left: 0; top: 0; z-index: 100; width: 100%; height: 2px; background: var(--color-accent); transform-origin: 0 50%; transform: scaleX(0); }
 
 /* theme switch: circular reveal (View Transitions API) */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

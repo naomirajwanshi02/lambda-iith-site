@@ -1,9 +1,6 @@
 import { useRef } from 'react'
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
 import Icon from '../components/Icon.jsx'
 import { projectsList } from '../content.js'
-import { attachTilt, revealOnScroll } from '../hooks/useTilt.js'
 import { href } from '../router.js'
 import { TechChip } from './Projects.jsx'
 import { fmtDate } from './Blog.jsx'
@@ -13,18 +10,6 @@ export default function ProjectPage({ slug }) {
   const root = useRef(null)
   const i = projectsList.findIndex((p) => p.slug === slug)
   const p = projectsList[i]
-
-  useGSAP(() => {
-    if (!p) return
-    // title slides up word by word, then meta/tags/buttons follow
-    gsap.timeline({ defaults: { ease: 'expo.out' } })
-      .from('.pp-back', { x: -30, opacity: 0, duration: 0.8 })
-      .from('.pp-org', { y: 20, opacity: 0, duration: 0.8 }, 0.1)
-      .from('.pp-title', { yPercent: 60, opacity: 0, duration: 1.1 }, 0.15)
-      .from('.pp-meta > *, .pp-tags > *, .pp-actions > *', { y: 20, opacity: 0, duration: 0.8, stagger: 0.05 }, 0.35)
-    revealOnScroll('.pp-body, .pp-next', root.current)
-    return attachTilt(root.current, { max: 3 })
-  }, { scope: root, dependencies: [slug] })
 
   if (!p) {
     return (

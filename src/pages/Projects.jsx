@@ -1,10 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
 import PageHero from '../components/PageHero.jsx'
 import Icon from '../components/Icon.jsx'
 import { projectsList, projectTech, projectsIntro } from '../content.js'
-import { attachTilt } from '../hooks/useTilt.js'
 import { href } from '../router.js'
 import '../sections/OurWork.css'
 import './Projects.css'
@@ -25,12 +22,6 @@ export default function Projects() {
     (status === 'all' || p.status === status) && tech.every((t) => p.tech.includes(t))), [tech, status])
 
   const toggle = (t) => setTech((cur) => (cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t]))
-
-  useGSAP(() => {
-    gsap.fromTo(grid.current.children, { y: 40, opacity: 0, rotateX: -12, scale: 0.96 },
-      { y: 0, opacity: 1, rotateX: 0, scale: 1, duration: 0.8, stagger: 0.06, ease: 'expo.out' })
-    return attachTilt(grid.current)
-  }, { dependencies: [items], scope: root })
 
   return (
     <div ref={root} className="projects-page">

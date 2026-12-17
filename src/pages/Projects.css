@@ -14,7 +14,7 @@
   color: var(--accent-text); background: color-mix(in oklab, var(--color-accent) 10%, transparent);
 }
 .pj-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.pj-badge.ongoing::before { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 25%, transparent); animation: pj-pulse 1.8s ease-in-out infinite; }
+.pj-badge.ongoing::before { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 25%, transparent); }
 @keyframes pj-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-accent) 0%, transparent); } }
 .work-tags { flex-wrap: wrap; }
 
@@ -26,7 +26,6 @@
   background: var(--surface-strong); border: 1px solid var(--line);
 }
 .pp-back span { transition: transform .4s var(--ease-out); }
-.pp-back:hover span { transform: translateX(-5px); }
 .pp-org { margin-top: 48px; color: var(--eyebrow); font-weight: 600; font-size: 15px; }
 .pp-title { margin: var(--space-sm) 0 0; font-size: clamp(52px, 6vw, 84px); font-weight: 600; letter-spacing: -0.065em; line-height: .95; }
 .pp-meta { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 22px; font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -37,7 +36,6 @@
   display: inline-flex; align-items: center; gap: var(--space-xs); height: 48px; padding: 0 22px; border-radius: 15px;
   font-weight: 600; font-size: 14px; transition: transform .4s var(--ease-out), box-shadow .3s;
 }
-.btn:hover { transform: translateY(-3px); }
 .btn-primary { background: var(--grad-pill); color: var(--color-accent-ink); box-shadow: 0 10px 24px color-mix(in oklab, var(--color-accent) 28%, transparent); }
 .btn-ghost { background: var(--surface-strong); border: 1px solid var(--line); color: var(--text); }
 .pp-body { margin-top: 56px; padding: var(--space-xl); border-radius: 30px; }
@@ -48,7 +46,6 @@
 .pp-next.right { text-align: right; align-items: flex-end; }
 .pp-next small { font-size: 12px; font-weight: 600; color: var(--muted); }
 .pp-next strong { font-size: 24px; letter-spacing: -0.04em; transition: color .3s; }
-.pp-next:hover strong { color: var(--accent-text); }
 .pp-missing { text-align: center; padding-top: 60px; }
 .pp-missing p { color: var(--muted); margin: 20px 0 30px; }
 

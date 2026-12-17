@@ -5,7 +5,6 @@ import { useGSAP } from '@gsap/react'
 import PageHero from '../components/PageHero.jsx'
 import Icon from '../components/Icon.jsx'
 import { team, teamYears } from '../content.js'
-import { attachTilt } from '../hooks/useTilt.js'
 import { scroller } from '../router.js'
 import './Team.css'
 
@@ -16,25 +15,19 @@ export default function Team() {
   const [active, setActive] = useState(sections[0].id)
 
   useGSAP(() => {
-    // each section: cards pop in as it scrolls into view, and it becomes the active sidebar link
+    // the sidebar marks the section you're reading
     gsap.utils.toArray('.tm-sec', root.current).forEach((sec) => {
-      gsap.from(sec.querySelectorAll('.member'), {
-        y: 50, opacity: 0, scale: 0.94, duration: 0.9, stagger: 0.05, ease: 'expo.out',
-        scrollTrigger: { trigger: sec, start: 'top 85%' },
-      })
       ScrollTrigger.create({
         trigger: sec, start: 'top 45%', end: 'bottom 45%',
         onToggle: (self) => self.isActive && setActive(sec.id),
       })
     })
-    gsap.from('.tm-side', { x: -40, opacity: 0, duration: 1, ease: 'expo.out', delay: 0.3 })
-    return attachTilt(root.current, { max: 8, lift: 14 })
   }, { scope: root, dependencies: [year] })
 
-  // the little indicator bar slides to the active link
+  // the little indicator bar sits on the active link
   useGSAP(() => {
     const link = root.current.querySelector(`.tm-link[data-id="${active}"]`)
-    if (link) gsap.to('.tm-ind', { y: link.offsetTop, height: link.offsetHeight, duration: 0.5, ease: 'expo.out' })
+    if (link) gsap.set('.tm-ind', { y: link.offsetTop, height: link.offsetHeight })
   }, { scope: root, dependencies: [active, year] })
 
   const go = (id) => (e) => { e.preventDefault(); scroller.to(document.getElementById(id)) }

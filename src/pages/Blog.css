@@ -16,20 +16,18 @@
 .post { position: relative; padding: 30px 90px 28px 34px; border-radius: 28px; }
 .post-meta { display: flex; align-items: center; gap: var(--space-xs); font-size: 12px; font-weight: 600; color: var(--muted); }
 .post-title { margin: 14px 0 0; font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.15; transition: color .3s; }
-.post:hover .post-title { color: var(--accent-text); }
 .post-blurb { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
 .post-tags { margin-top: 18px; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .ptag {
   font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 10px;
   color: var(--eyebrow); background: color-mix(in oklab, var(--color-accent) 8%, transparent); transition: background .3s, color .3s;
 }
-.ptag:hover, .ptag.on { background: var(--violet-500); color: var(--color-accent-ink); }
+.ptag.on { background: var(--violet-500); color: var(--color-accent-ink); }
 .post-arrow {
   position: absolute; right: 34px; top: 50%; translate: 0 -50%;
   width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
   border: 1px solid var(--line); color: var(--accent-text); font-size: 18px;
   transition: transform .5s var(--ease-out), background .3s, color .3s;
 }
-.post:hover .post-arrow { transform: translateX(8px); background: var(--grad-pill); color: var(--color-accent-ink); border-color: transparent; }
 
 @media (max-width: 700px) { .post { padding: var(--space-lg); } .post-arrow { display: none; } }

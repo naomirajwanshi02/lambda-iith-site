@@ -13,8 +13,7 @@
 }
 .work-table td { color: var(--color-ink-2); }
 .work-table .num { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
-.work-table tbody tr { position: relative; transition: background-color var(--dur-micro) var(--ease-out); }
-.work-table tbody tr:hover { background: var(--color-accent-wash); }
+.work-table tbody tr { position: relative; }
 
 .row-link { font: 600 var(--text-lg)/1.2 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
 /* the whole row is the link's target */

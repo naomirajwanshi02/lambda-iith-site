@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import ScrollProgress from './components/ScrollProgress.jsx'
 import AsciiSky from './components/AsciiSky.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
@@ -25,7 +24,7 @@ function pick(route) {
 
 export default function App() {
   const route = useRoute()
-  const [shown, setShown] = useState(route)
+  const shown = route
   const main = useRef(null)
 
   // buttery smooth scrolling, kept in sync with GSAP ScrollTrigger
@@ -40,28 +39,18 @@ export default function App() {
     return () => { gsap.ticker.remove(tick); lenis.destroy() }
   }, [])
 
-  // page change: current page fades + lifts away, jump to top, new page rises in
-  useEffect(() => {
-    if (route.path === shown.path) return
-    const out = gsap.to(main.current, {
-      opacity: 0, duration: 0.18, ease: 'power2.in',
-      onComplete: () => { scroller.to(0, { immediate: true }); setShown(route) },
-    })
-    return () => out.kill()
-  }, [route, shown.path])
 
   useLayoutEffect(() => {
     document.title = shown.page === 'home' ? 'Lambda IITH: the software club of IIT Hyderabad' : `${TITLES[shown.page] ?? 'Lambda'} · Lambda IITH`
-    // Cobalt: a plain cross-fade between pages, nothing travels
-    gsap.fromTo(main.current, { opacity: 0 }, { opacity: 1, duration: 0.22, ease: 'power1.out', clearProps: 'opacity' })
+    // a new page simply appears at the top, no fade
+    scroller.to ? scroller.to(0, { immediate: true }) : scrollTo(0, 0)
     requestAnimationFrame(() => ScrollTrigger.refresh())
   }, [shown.path])
 
   return (
     <>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to main content</a>
-      <AsciiSky />
-      <ScrollProgress page={shown.path} />
+      <AsciiSky page={shown.path} />
       <Header page={route.page} />
       <main id="main" tabIndex={-1} ref={main} key={shown.path}>
         {pick(shown)}

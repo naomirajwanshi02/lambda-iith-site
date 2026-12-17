@@ -1,10 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
 import PageHero from '../components/PageHero.jsx'
 import Icon from '../components/Icon.jsx'
 import { blogIntro, blogTags, blogPosts } from '../content.js'
-import { attachTilt } from '../hooks/useTilt.js'
 import './Blog.css'
 
 export const fmtDate = (d) =>
@@ -22,13 +19,6 @@ export default function Blog() {
   }, [tags, order])
 
   const toggle = (t) => setTags((cur) => (cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t]))
-
-  // posts cascade in whenever the filter or sort changes
-  useGSAP(() => {
-    gsap.fromTo(list.current.children, { y: 36, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.75, stagger: 0.06, ease: 'expo.out' })
-    return attachTilt(list.current, { max: 2.5, lift: 6 })
-  }, { dependencies: [posts], scope: root })
 
   return (
     <div ref={root} className="blog">

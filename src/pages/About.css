@@ -25,7 +25,6 @@
   background: var(--violet-500); border: 3px solid var(--bg);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 15%, transparent);
 }
-.tl-item:hover .tl-dot { box-shadow: 0 0 0 8px color-mix(in oklab, var(--color-accent) 18%, transparent); transition: box-shadow .4s; }
 .tl-card { color: var(--color-ink); padding: var(--space-lg) 28px; border-radius: 24px; background: var(--surface-strong); }
 .tl-card h3 { margin: 0; font-weight: 600; font-size: var(--text-lg); }
 .tl-card p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
@@ -49,7 +48,6 @@
   color: var(--violet-400); opacity: .12; font-family: var(--font-display);
   transition: transform .6s var(--ease-out), opacity .4s;
 }
-.quote:hover .quote-mark { transform: translateY(-16px) rotate(-8deg); opacity: .22; }
 
 @media (max-width: 1100px) { .ach-grid { grid-template-columns: 1fr 1fr; } .quotes { grid-template-columns: 1fr; } }
 @media (max-width: 700px) {

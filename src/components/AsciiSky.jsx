@@ -2,7 +2,9 @@ import { useEffect, useRef } from 'react'
 import { RAMP, rgbOf } from '../ascii.js'
 
 /**
- * The ASCII that runs through every page: one fixed layer behind the content.
+ * The dot field behind each page's top section (its title block) and nowhere else:
+ * it sits at the top of the page, as tall as that section, and scrolls away with it.
+ * The home page has its own hero art, so there it draws nothing.
  *
  * A slow drift of square dots (one per ramp level, never a symbol), sparse so text stays readable. It wakes up
  * round the pointer, a click sends a ring through it, and it scrolls at a
@@ -21,7 +23,7 @@ function noise(x, y) {
 }
 const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v)
 
-export default function AsciiSky() {
+export default function AsciiSky({ page }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -30,7 +32,6 @@ export default function AsciiSky() {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
     let w = 0, h = 0, raf = 0, last = 0, alive = true
     let ink = [120, 60, 200], pointer = null, ripples = []
-    let scrollY = window.scrollY || 0
     const t0 = performance.now()
 
     const readColours = () => {
@@ -39,7 +40,10 @@ export default function AsciiSky() {
     }
 
     const size = () => {
-      w = innerWidth; h = innerHeight
+      const top = document.querySelector('#main .page-hero')
+      w = document.documentElement.clientWidth
+      h = top ? Math.ceil(top.getBoundingClientRect().bottom + window.scrollY + 64) : 0
+      canvas.style.height = h + 'px'
       const dpr = Math.min(devicePixelRatio || 1, 2)
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -48,8 +52,7 @@ export default function AsciiSky() {
     const draw = (t) => {
       ctx.clearRect(0, 0, w, h)
       const cols = Math.ceil(w / CELL), rows = Math.ceil(h / CELL)
-      const drift = scrollY / CELL * 0.35
-      const off = (drift % 1) * CELL
+      const drift = 0, off = 0
       let style = -1
       for (let y = -1; y <= rows; y++) {
         const wy = y + Math.floor(drift)
@@ -75,8 +78,10 @@ export default function AsciiSky() {
           }
           const g = clamp(Math.floor(v * (RAMP.length - 1) + hash(x, wy) * 0.6), 0, RAMP.length - 1)
           if (!g) continue
-          if (g !== style) { style = g; ctx.fillStyle = `rgba(${ink.join(',')},${0.22 + g * 0.08})` }
-          const s = g < 3 ? 2 : g < 6 ? 3 : 4 // the dot grows with the level, never a symbol
+          // two layers only: a small faint dot, or a big bright one
+          const big = g >= RAMP.length / 2 ? 1 : 0
+          if (big !== style) { style = big; ctx.fillStyle = `rgba(${ink.join(',')},${big ? 0.85 : 0.35})` }
+          const s = big ? 4 : 2
           ctx.fillRect(Math.round(px - s / 2), Math.round(py - s / 2), s, s)
         }
       }
@@ -84,7 +89,7 @@ export default function AsciiSky() {
 
     const loop = (now) => {
       raf = requestAnimationFrame(loop)
-      if (document.hidden || now - last < 1000 / 15) return
+      if (document.hidden || !h || now - last < 1000 / 15) return
       last = now
       const t = (now - t0) / 1000
       ripples = ripples.filter((r) => t - r.t < (r.big ? 2 : 1.6))
@@ -92,25 +97,22 @@ export default function AsciiSky() {
     }
 
     // the soft glow follows a mouse only: a finger on a touch screen leaves no mark
-    const onMove = (e) => { pointer = e.pointerType === 'mouse' ? { x: e.clientX, y: e.clientY } : null }
+    const onMove = (e) => { pointer = e.pointerType === 'mouse' && e.pageY < h ? { x: e.pageX, y: e.pageY } : null }
     const onLeave = () => { pointer = null }
     // only a press on a button sends a ripple; a click or touch anywhere else is just a click.
     // a day in the graph sends its own wave, and the footer game keeps its own clicks.
     const RIPPLES_FROM = 'button, .key, .btn, [role="button"]'
     const onDown = (e) => {
       const b = e.target.closest?.(RIPPLES_FROM)
-      if (!b || b.closest('.hm-cell, .bsq')) return
-      ripples.push({ x: e.clientX, y: e.clientY, t: (performance.now() - t0) / 1000 })
+      if (!b || e.pageY > h) return
+      ripples.push({ x: e.pageX, y: e.pageY, t: (performance.now() - t0) / 1000 })
     }
-    const onWave = (e) => ripples.push({ x: e.detail.x, y: e.detail.y, t: (performance.now() - t0) / 1000, big: true })
-    const onScroll = () => { scrollY = window.scrollY || 0; if (reduce) draw(0) }
     const onResize = () => { size(); if (reduce) draw(0) }
 
     readColours(); size()
     const mo = new MutationObserver(() => { readColours(); if (reduce) draw(0) })
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
     addEventListener('resize', onResize)
-    addEventListener('scroll', onScroll, { passive: true })
     document.fonts?.ready.then(() => { if (alive) { size(); if (reduce) draw(0) } })
     if (reduce) {
       draw(0)
@@ -118,17 +120,16 @@ export default function AsciiSky() {
       addEventListener('pointermove', onMove, { passive: true })
       document.documentElement.addEventListener('pointerleave', onLeave)
       addEventListener('pointerdown', onDown, { passive: true })
-      addEventListener('lambda:wave', onWave)
       raf = requestAnimationFrame(loop)
     }
     return () => {
       alive = false
       cancelAnimationFrame(raf); mo.disconnect()
-      removeEventListener('resize', onResize); removeEventListener('scroll', onScroll)
-      removeEventListener('pointermove', onMove); removeEventListener('pointerdown', onDown); removeEventListener('lambda:wave', onWave)
+      removeEventListener('resize', onResize)
+      removeEventListener('pointermove', onMove); removeEventListener('pointerdown', onDown)
       document.documentElement.removeEventListener('pointerleave', onLeave)
     }
-  }, [])
+  }, [page])
 
   return <canvas ref={ref} className="ascii-field" aria-hidden />
 }
