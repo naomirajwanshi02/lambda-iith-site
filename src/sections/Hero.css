@@ -2,7 +2,6 @@
   position: relative; isolation: isolate;
   min-height: clamp(560px, calc(100svh - 65px), 900px);
   display: grid; align-items: center;
-  border-bottom: var(--rule-hair) solid var(--color-rule);
   overflow: clip;
 }
 /* the hero band: white in light mode, near-black in dark */

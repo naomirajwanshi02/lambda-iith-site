@@ -1,6 +1,7 @@
 import { hero, pillars } from '../content.js'
 import Icon from '../components/Icon.jsx'
 import DitherField from '../components/DitherField.jsx'
+import DotBand from '../components/DotBand.jsx'
 import { href } from '../router.js'
 import './Hero.css'
 
@@ -24,7 +25,8 @@ export default function Hero() {
         </div>
       </section>
 
-      <section className="section container what" aria-labelledby="what-h">
+      <section className="section container what has-dots" aria-labelledby="what-h">
+        <DotBand seed={1} />
         <div className="sec-head">
           <h2 className="h2" id="what-h">What we do</h2>
           <p>{hero.lines[1]}</p>

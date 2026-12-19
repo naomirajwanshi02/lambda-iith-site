@@ -24,7 +24,7 @@
 .stack { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
 .stack code {
   font: 400 var(--text-xs)/1 var(--font-outlier); color: var(--color-ink-2);
-  padding: 5px var(--space-xs); border: var(--rule-hair) solid var(--color-rule); border-radius: 4px; background: var(--color-paper-2);
+  padding: 5px var(--space-xs); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2);
 }
 .work-more { padding-top: var(--space-lg); }
 

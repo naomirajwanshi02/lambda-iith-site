@@ -29,7 +29,7 @@
 
   /* the hero's dither: ground, then four violet threads and four orchid ones.
      Light mode inverts it: white ground, the λ in deepening purple */
-  --dither-0: oklch(99.2% 0.004 300);
+  --dither-0: var(--color-paper); /* the same ground as the page, so the hero runs straight into it */
   --dither-1: oklch(62% 0.19 300); --dither-2: oklch(49% 0.23 298); --dither-3: oklch(38% 0.21 296); --dither-4: oklch(26% 0.15 294);
   --dither-alt-1: oklch(62% 0.2 322); --dither-alt-2: oklch(49% 0.22 322); --dither-alt-3: oklch(38% 0.19 320); --dither-alt-4: oklch(27% 0.14 318);
   /* the hero copy and its second key sit on that white */
@@ -37,7 +37,7 @@
   --hero-key: var(--color-paper); --hero-key-line: var(--color-rule-2); --hero-key-edge: var(--color-key-edge); --hero-focus: var(--color-focus);
 }
 [data-theme='dark'] {
-  --dither-0: oklch(13% 0.02 295);
+  --dither-0: var(--color-paper);
   --dither-1: oklch(30% 0.09 292); --dither-2: oklch(45% 0.15 295); --dither-3: oklch(66% 0.15 300); --dither-4: oklch(90% 0.06 305);
   --dither-alt-1: oklch(31% 0.1 318); --dither-alt-2: oklch(47% 0.16 320); --dither-alt-3: oklch(68% 0.14 322); --dither-alt-4: oklch(91% 0.05 325);
   --hero-ink: var(--color-graphite-ink); --hero-muted: var(--color-graphite-muted);
@@ -141,7 +141,7 @@ button { color: inherit; background: none; border: 0; cursor: pointer; padding: 
 /* options: keys on a sunken tray, the chosen one pressed */
 .tray { display: inline-flex; gap: var(--space-2xs); padding: var(--space-2xs); background: var(--color-paper-3); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-input); }
 .tray button {
-  min-height: 36px; padding: 0 var(--space-md); border-radius: 4px; color: var(--color-ink-2);
+  min-height: 36px; padding: 0 var(--space-md); border-radius: var(--radius-card); color: var(--color-ink-2);
   font: 500 var(--text-sm)/1 var(--font-display);
   transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
 }
@@ -165,4 +165,12 @@ button { color: inherit; background: none; border: 0; cursor: pointer; padding: 
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* a still patch of the dot field behind a few sections (DotBand.jsx), fading out at every edge */
+.has-dots { position: relative; isolation: isolate; }
+.dot-band {
+  position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; width: 100vw; height: 100%; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
 }

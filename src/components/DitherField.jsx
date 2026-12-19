@@ -359,6 +359,8 @@ export default function DitherField({ avoid, onPlant }) {
       prev = p; pointer = p
     }
     const onLeave = () => { pointer = null; prev = null }
+    // clicks no longer drop extra λ copies; kept here unused in case that comes back
+    // eslint-disable-next-line no-unused-vars
     const onClick = (e) => {
       if (e.target.closest('a, button')) return
       const r = canvas.getBoundingClientRect()
@@ -388,7 +390,6 @@ export default function DitherField({ avoid, onPlant }) {
     document.fonts?.ready.then(() => { if (alive) { layout(); render(clock) } })
 
     const host = canvas.closest('section') ?? canvas
-    host.addEventListener('click', onClick)
     if (!reduce) {
       raf = requestAnimationFrame(loop)
       host.addEventListener('pointermove', onMove)
@@ -399,7 +400,6 @@ export default function DitherField({ avoid, onPlant }) {
     return () => {
       alive = false
       cancelAnimationFrame(raf); io.disconnect(); mo.disconnect(); ro.disconnect()
-      host.removeEventListener('click', onClick)
       host.removeEventListener('pointermove', onMove); host.removeEventListener('pointerleave', onLeave)
       removeEventListener('scroll', onScroll)
     }

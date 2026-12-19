@@ -3,7 +3,7 @@
 
 .status { display: inline-flex; gap: var(--space-2xs); padding: var(--space-2xs); background: var(--color-paper-3); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-input); }
 .status button {
-  min-height: 36px; padding: 0 var(--space-md); border-radius: 4px; color: var(--color-ink-2);
+  min-height: 36px; padding: 0 var(--space-md); border-radius: var(--radius-card); color: var(--color-ink-2);
   font: 500 var(--text-sm)/1 var(--font-display);
   transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
 }
@@ -24,7 +24,7 @@
 .work-tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
 .chip {
   display: inline-flex; align-items: center; gap: var(--space-2xs);
-  padding: 5px var(--space-xs); border: var(--rule-hair) solid var(--color-rule); border-radius: 4px; background: var(--color-paper-2);
+  padding: 5px var(--space-xs); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2);
   font: 400 var(--text-xs)/1 var(--font-outlier); color: var(--color-ink-2);
 }
 

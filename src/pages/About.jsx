@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import PageHero from '../components/PageHero.jsx'
 import Icon from '../components/Icon.jsx'
+import DotBand from '../components/DotBand.jsx'
 import { about } from '../content.js'
 import './About.css'
 
@@ -24,7 +25,8 @@ export default function About() {
         </div>
       </section>
 
-      <section className="container about-sec">
+      <section className="container about-sec has-dots">
+        <DotBand seed={3} />
         <h2 className="h2">Upcoming Events</h2>
         <div className="timeline">
           <span className="tl-line" aria-hidden />

@@ -12,16 +12,16 @@ import { RAMP, rgbOf } from '../ascii.js'
  * a hidden tab, and reduced motion gets one still field.
  */
 // square dots on a fine grid, like the hero's; UNIT keeps the motion the same scale
-const CELL = 8, UNIT = 14, K = CELL / UNIT
+export const CELL = 8, UNIT = 14, K = CELL / UNIT
 
-const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s) }
+export const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s) }
 const smooth = (t) => t * t * (3 - 2 * t)
-function noise(x, y) {
+export function noise(x, y) {
   const xi = Math.floor(x), yi = Math.floor(y), xf = smooth(x - xi), yf = smooth(y - yi)
   const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1)
   return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf
 }
-const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v)
+export const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v)
 
 export default function AsciiSky({ page }) {
   const ref = useRef(null)

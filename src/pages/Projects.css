@@ -8,7 +8,7 @@
 .pj-empty button { color: var(--accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 .pj-badge {
-  align-self: flex-start; margin-top: 14px; padding: var(--space-2xs) 10px; border-radius: 99px;
+  align-self: flex-start; margin-top: 14px; padding: var(--space-2xs) 10px; border-radius: var(--radius-card);
   font-size: 11px; font-weight: 700; letter-spacing: .02em;
   display: inline-flex; align-items: center; gap: 6px;
   color: var(--accent-text); background: color-mix(in oklab, var(--color-accent) 10%, transparent);
@@ -21,7 +21,7 @@
 /* ---------- single project page ---------- */
 .pp { width: min(1120px, 100% - 48px); margin: 0 auto; padding: 200px 0 150px; }
 .pp-back {
-  display: inline-flex; align-items: center; gap: var(--space-xs); height: 40px; padding: 0 var(--space-md); border-radius: 12px;
+  display: inline-flex; align-items: center; gap: var(--space-xs); height: 40px; padding: 0 var(--space-md); border-radius: var(--radius-card);
   font-size: 13px; font-weight: 600; color: var(--accent-text);
   background: var(--surface-strong); border: 1px solid var(--line);
 }
@@ -33,16 +33,16 @@
 .pp-tags { margin-top: 22px; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .pp-actions { margin-top: 34px; display: flex; gap: var(--space-sm); flex-wrap: wrap; }
 .btn {
-  display: inline-flex; align-items: center; gap: var(--space-xs); height: 48px; padding: 0 22px; border-radius: 15px;
+  display: inline-flex; align-items: center; gap: var(--space-xs); height: 48px; padding: 0 22px; border-radius: var(--radius-card);
   font-weight: 600; font-size: 14px; transition: transform .4s var(--ease-out), box-shadow .3s;
 }
 .btn-primary { background: var(--grad-pill); color: var(--color-accent-ink); box-shadow: 0 10px 24px color-mix(in oklab, var(--color-accent) 28%, transparent); }
 .btn-ghost { background: var(--surface-strong); border: 1px solid var(--line); color: var(--text); }
-.pp-body { margin-top: 56px; padding: var(--space-xl); border-radius: 30px; }
+.pp-body { margin-top: 56px; padding: var(--space-xl); border-radius: var(--radius-card); }
 .pp-body h2 { margin: 0 0 var(--space-md); font-size: 24px; font-weight: 500; letter-spacing: -0.03em; }
 .pp-body p { margin: 0 0 18px; font-size: 16px; line-height: 1.75; color: var(--text-2); }
 .pp-nav { margin-top: 70px; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
-.pp-next { padding: 26px 30px; border-radius: 26px; display: flex; flex-direction: column; gap: var(--space-xs); }
+.pp-next { padding: 26px 30px; border-radius: var(--radius-card); display: flex; flex-direction: column; gap: var(--space-xs); }
 .pp-next.right { text-align: right; align-items: flex-end; }
 .pp-next small { font-size: 12px; font-weight: 600; color: var(--muted); }
 .pp-next strong { font-size: 24px; letter-spacing: -0.04em; transition: color .3s; }

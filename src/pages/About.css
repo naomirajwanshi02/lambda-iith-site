@@ -4,11 +4,11 @@
 
 .ach-grid { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
 .ach {
-  min-height: 260px; padding: 30px; border-radius: 26px;
+  min-height: 260px; padding: 30px; border-radius: var(--radius-card);
   display: flex; flex-direction: column;
   background: var(--surface-flat); box-shadow: none;
 }
-.tile-sm { width: 48px; height: 48px; border-radius: 18px; }
+.tile-sm { width: 48px; height: 48px; border-radius: var(--radius-card); }
 .ach-num { margin-top: auto; font-weight: 700; font-size: 34px; letter-spacing: -0.05em; line-height: 1.5; font-variant-numeric: tabular-nums; }
 .ach-label { margin-top: 5px; font-weight: 600; font-size: 13px; color: var(--muted); }
 
@@ -25,18 +25,18 @@
   background: var(--violet-500); border: 3px solid var(--bg);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 15%, transparent);
 }
-.tl-card { color: var(--color-ink); padding: var(--space-lg) 28px; border-radius: 24px; background: var(--surface-strong); }
+.tl-card { color: var(--color-ink); padding: var(--space-lg) 28px; border-radius: var(--radius-card); background: var(--surface-strong); }
 .tl-card h3 { margin: 0; font-weight: 600; font-size: var(--text-lg); }
 .tl-card p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
 
 .quotes-sec { padding-bottom: 150px; }
 .quotes { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .quote {
-  margin: 0; min-height: 250px; padding: 28px; border-radius: 28px;
+  margin: 0; min-height: 250px; padding: 28px; border-radius: var(--radius-card);
   display: grid; grid-template-columns: 58px 1fr; gap: var(--space-lg); overflow: hidden;
 }
 .quote-avatar {
-  width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center;
+  width: 58px; height: 58px; border-radius: var(--radius-card); display: grid; place-items: center;
   background: var(--tile); color: var(--tile-icon);
 }
 .quote blockquote { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); max-width: 611px; }
